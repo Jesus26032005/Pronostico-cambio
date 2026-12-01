@@ -1,0 +1,9 @@
+.env
+venv/
+__pycache__/
+# El asterisco (*) indica que se ignorarán todos los archivos y carpetas dentro de la carpeta especificada.
+data/raw/*
+# El signo de exclamación (!) indica que se incluirá el archivo o carpeta especificada, incluso si está dentro de una carpeta ignorada.
+!data/raw/.gitkeep
+data/processed/*
+!data/processed/.gitkeep
