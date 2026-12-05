@@ -16,6 +16,9 @@ def dividir():
     dataframe_filtrado = dataframe_filtrado.sort_values(by="fecha")
     print("Numero de datos del dataframe: ", len(dataframe_filtrado))
 
+    # Crear los rezagos antes del corte permite que test conserve el historial previo de train.
+    dataframe_filtrado = crear_rezagos(dataframe_filtrado, 5)
+    print(dataframe_filtrado.head(7))
     indice_corte = int(len(dataframe_filtrado)*0.8)
 
     # Dividir el dataframe en dos particiones: entrenamiento y test, donde la partición de entrenamiento contiene el 80% de los datos y la partición de test contiene el 20% restante
@@ -30,6 +33,18 @@ def dividir():
     print(dataframe_test["fecha"].min())
 
     return dataframe_train, dataframe_test
+
+
+def crear_rezagos(dataframe, n):
+    """
+    Crea rezagos de una variable en un dataframe.
+    returns:
+        dataframe_rezago: dataframe con los rezagos creados
+    """
+    for i in range(1, n+1):
+        dataframe[f"rezago_{i}"] = dataframe["dato"].shift(i)
+    dataframe_rezago = dataframe.dropna()
+    return dataframe_rezago
 
 if __name__ == "__main__":
     dividir()
