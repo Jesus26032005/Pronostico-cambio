@@ -1,5 +1,6 @@
 from dividir import dividir
 from sklearn.linear_model import LinearRegression
+from sklearn.metrics import mean_squared_error, mean_absolute_error
 
 train, test = dividir()
 y_test = test["dato"]
@@ -18,5 +19,22 @@ regresion_lineal = LinearRegression()
 regresion_lineal.fit(x_train, y_train)
 prediccion_regression = regresion_lineal.predict(x_test)
 
+
+print("Error con regresión lineal")
 print("Intercept (valor de y cuando x es 0):", regresion_lineal.intercept_)
 print("Coeficientes (pendientes):", regresion_lineal.coef_)
+
+print("Error cuadratico medio (MSE): ", round(mean_squared_error(y_test, prediccion_regression), 6))
+print("Error absoluto medio (MAE): ", round(mean_absolute_error(y_test, prediccion_regression), 6))
+
+suma_cuadraticos = sum((y_test - prediccion_regression)**2)
+media_cuadraticos = round(suma_cuadraticos / len(y_test), 6)
+print("MSE calculado manualmente: ", media_cuadraticos)
+
+suma_absolutos = sum(abs(y_test - prediccion_regression))
+media_absolutos = round(suma_absolutos / len(y_test), 6)
+print("MAE calculado manualmente: ", media_absolutos)
+
+print("Error con línea base")
+print("MSE línea base: ", round(mean_squared_error(y_test, prediccion_base), 6))
+print("MAE línea base: ", round(mean_absolute_error(y_test, prediccion_base), 6))
